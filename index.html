@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Строительство энергоэффективных каркасных домов и бытовок под ключ с гарантией качества по договору. Онлайн-расчет стоимости за 2 минуты.">
+    <title>Строительство каркасных домов и бытовок под ключ | Производитель</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- CSS Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Настройка Telegram Bot API (Панель Тестирования для Kwork) -->
+    <div id="tg-config-panel" class="tg-config-panel hidden">
+        <div class="panel-toggle" id="panel-toggle-btn" title="Настройки Telegram Bot">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+        </div>
+        <div class="panel-content">
+            <h4>Панель интеграции (Telegram)</h4>
+            <p>Укажите реквизиты бота для мгновенной отправки заявок напрямую с сайта.</p>
+            <div class="form-group-sm">
+                <label for="tg-token-input">Telegram Bot Token</label>
+                <input type="text" id="tg-token-input" placeholder="543210987:AAHdf8..." class="input-sm">
+            </div>
+            <div class="form-group-sm">
+                <label for="tg-chat-input">Chat ID / Канал</label>
+                <input type="text" id="tg-chat-input" placeholder="-10012345678" class="input-sm">
+            </div>
+            <button id="save-tg-config" class="btn btn-sm btn-gold">Сохранить</button>
+            <p class="config-status" id="config-status-msg"></p>
+        </div>
+    </div>
+
+    <!-- Header (Шапка сайта) -->
+    <header class="header" id="header">
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <div class="logo-icon"></div>
+                <div class="logo-text">
+                    <span class="logo-title">СТРОЙ<span class="text-gold">ГАРАНТ</span></span>
+                    <span class="logo-subtitle">Деревянное домостроение</span>
+                </div>
+            </a>
+            <div class="descriptor">
+                Строительство каркасных домов и бытовок с гарантией 5 лет в Москве и МО
+            </div>
+            <div class="header-contacts">
+                <a href="tel:+74951234567" class="phone-link" id="header-phone">
+                    <svg class="phone-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                    <span>+7 (495) 123-45-67</span>
+                </a>
+                <button class="btn btn-gold btn-outline btn-header open-modal-btn" data-modal="callback-modal">
+                    Заказать звонок
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Screen (Первый экран) -->
+    <section class="hero">
+        <div class="container hero-container">
+            <div class="hero-content">
+                <span class="hero-badge">Энергоэффективные технологии от завода</span>
+                <h1 class="hero-title">Строим теплые каркасные дома и бытовки под ключ за 30 дней</h1>
+                <p class="hero-subtitle">Собственное производство пиломатериалов. Фиксированная смета в договоре без скрытых платежей.</p>
+                
+                <div class="hero-bullets">
+                    <div class="bullet-item">
+                        <div class="bullet-icon-box">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                        </div>
+                        <span>Гарантия по договору 5 лет</span>
+                    </div>
+                    <div class="bullet-item">
+                        <div class="bullet-icon-box">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                        </div>
+                        <span>Экономия до 15% за счет своего сырья</span>
+                    </div>
+                    <div class="bullet-item">
+                        <div class="bullet-icon-box">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                        </div>
+                        <span>Сборка бригадой славян от 7 дней</span>
+                    </div>
+                </div>
+
+                <div class="hero-actions">
+                    <a href="#calc-section" class="btn btn-gold btn-lg btn-pulse">
+                        <span class="btn-text">Рассчитать стоимость</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </a>
+                    <button class="btn btn-white btn-lg open-modal-btn" data-modal="consult-modal">
+                        Консультация инженера
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="hero-overlay"></div>
+    </section>
+
+    <!-- Benefits Block (Преимущества) -->
+    <section class="benefits">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="section-badge">Наши стандарты</span>
+                <h2 class="section-title">Почему строиться с нами выгодно и безопасно</h2>
+                <div class="section-divider"></div>
+            </div>
+            
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                    </div>
+                    <h3>Фиксированная смета</h3>
+                    <p>Стоимость материалов и работ прописывается в договоре и не меняется ни на копейку в ходе строительства.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l-7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                    </div>
+                    <h3>Древесина камерной сушки</h3>
+                    <p>Собственный сушильный комплекс. Используем только сухую строганную доску, защищенную от усадки и трещин.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+                    </div>
+                    <h3>Камеры на объекте 24/7</h3>
+                    <p>Каждому клиенту предоставляем доступ к онлайн-видеотрансляции стройплощадки прямо на телефон.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                    </div>
+                    <h3>Собственная гарантия 5 лет</h3>
+                    <p>Гарантируем качество фундамента, каркаса, кровли и утепления. Обслуживаем и проверяем дома тепловизором.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catalog Section (Каталог объектов) -->
+    <section class="catalog" id="catalog-section">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="section-badge">Каталог проектов</span>
+                <h2 class="section-title">Готовые проекты каркасных строений</h2>
+                <div class="section-divider"></div>
+            </div>
+
+            <!-- Табы выбора категории -->
+            <div class="catalog-tabs">
+                <button class="catalog-tab-btn active" data-category="houses">Каркасные дома</button>
+                <button class="catalog-tab-btn" data-category="cabins">Бытовки & Дачные домики</button>
+            </div>
+
+            <!-- Сетка каталога -->
+            <div class="catalog-grid" id="catalog-grid">
+                
+                <!-- Проект 1 (Дома) -->
+                <div class="project-card" data-category="houses">
+                    <div class="project-image">
+                        <img src="images/house_scandi.png" alt="Каркасный дом Сканди-72">
+                        <span class="project-badge">Хит продаж</span>
+                    </div>
+                    <div class="project-info">
+                        <h3>Сканди-72 (Скандинавский стиль)</h3>
+                        <div class="project-specs">
+                            <span>Площадь: <strong>72 м²</strong></span>
+                            <span>Размер: <strong>6 х 8 м</strong></span>
+                            <span>Этажность: <strong>1.5 этажа</strong></span>
+                            <span>Сроки: <strong>21 день</strong></span>
+                        </div>
+                        <div class="project-price-box">
+                            <span class="price-title">Стоимость под ключ:</span>
+                            <span class="project-price text-gold">от 1 950 000 ₽</span>
+                        </div>
+                        <div class="project-actions">
+                            <button class="btn btn-gold btn-block open-project-modal" data-project="scandi72">Узнать комплектацию</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Проект 2 (Дома) -->
+                <div class="project-card" data-category="houses">
+                    <div class="project-image">
+                        <img src="images/house_modern.png" alt="Каркасный дом Модерн-120">
+                    </div>
+                    <div class="project-info">
+                        <h3>Модерн-120 (С плоской крышей)</h3>
+                        <div class="project-specs">
+                            <span>Площадь: <strong>120 м²</strong></span>
+                            <span>Размер: <strong>8 х 10 м</strong></span>
+                            <span>Этажность: <strong>2 этажа</strong></span>
+                            <span>Сроки: <strong>30 дней</strong></span>
+                        </div>
+                        <div class="project-price-box">
+                            <span class="price-title">Стоимость под ключ:</span>
+                            <span class="project-price text-gold">от 3 200 000 ₽</span>
+                        </div>
+                        <div class="project-actions">
+                            <button class="btn btn-gold btn-block open-project-modal" data-project="modern120">Узнать комплектацию</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Проект 3 (Бытовки) -->
+                <div class="project-card hidden" data-category="cabins">
+                    <div class="project-image">
+                        <img src="images/cabin_premium.png" alt="Дачная бытовка Комфорт-6">
+                        <span class="project-badge">Премиум</span>
+                    </div>
+                    <div class="project-info">
+                        <h3>Бытовка «Комфорт-6» с террасой</h3>
+                        <div class="project-specs">
+                            <span>Площадь: <strong>13.8 м²</strong></span>
+                            <span>Размер: <strong>2.3 х 6 м</strong></span>
+                            <span>Высота: <strong>2.2 м</strong></span>
+                            <span>Сроки: <strong>1 день</strong></span>
+                        </div>
+                        <div class="project-price-box">
+                            <span class="price-title">Стоимость под ключ:</span>
+                            <span class="project-price text-gold">от 290 000 ₽</span>
+                        </div>
+                        <div class="project-actions">
+                            <button class="btn btn-gold btn-block open-project-modal" data-project="comfort6">Узнать комплектацию</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Проект 4 (Бытовки) -->
+                <div class="project-card hidden" data-category="cabins">
+                    <div class="project-image">
+                        <img src="images/cabin_standard.png" alt="Бытовка Стандарт-4">
+                    </div>
+                    <div class="project-info">
+                        <h3>Бытовка «Стандарт-4» садовая</h3>
+                        <div class="project-specs">
+                            <span>Площадь: <strong>9.2 м²</strong></span>
+                            <span>Размер: <strong>2.3 х 4 м</strong></span>
+                            <span>Высота: <strong>2.0 м</strong></span>
+                            <span>Сроки: <strong>1 день</strong></span>
+                        </div>
+                        <div class="project-price-box">
+                            <span class="price-title">Стоимость под ключ:</span>
+                            <span class="project-price text-gold">от 180 000 ₽</span>
+                        </div>
+                        <div class="project-actions">
+                            <button class="btn btn-gold btn-block open-project-modal" data-project="standard4">Узнать комплектацию</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Quiz Calculator Section (Интерактивный калькулятор стоимости) -->
+    <section class="calc-section" id="calc-section">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="section-badge">Интерактивный калькулятор</span>
+                <h2 class="section-title">Рассчитайте точную стоимость строения за 5 шагов</h2>
+                <p class="section-subtitle">Пройдите опрос по параметрам проекта и получите точную смету с подарком в конце опроса</p>
+                <div class="section-divider"></div>
+            </div>
+
+            <!-- Контейнер Калькулятора -->
+            <div class="calc-card">
+                <!-- Прогресс-бар -->
+                <div class="calc-progress-wrapper">
+                    <div class="calc-progress-text">
+                        Шаг <span id="current-step-num">1</span> из 5: <span id="step-description">Выбор типа строения</span>
+                    </div>
+                    <div class="calc-progress-bar">
+                        <div class="calc-progress-fill" id="calc-progress-fill" style="width: 20%;"></div>
+                    </div>
+                </div>
+
+                <!-- Шаг 1: Выбор строения -->
+                <div class="calc-step active" data-step="1">
+                    <h3>Что планируете строить?</h3>
+                    <div class="calc-options-grid">
+                        <label class="calc-option-card">
+                            <input type="radio" name="calc-type" value="house" checked>
+                            <span class="option-card-content">
+                                <span class="option-icon">🏠</span>
+                                <span class="option-title">Каркасный дом</span>
+                                <span class="option-desc">Для дачи или постоянного проживания</span>
+                            </span>
+                        </label>
+                        <label class="calc-option-card">
+                            <input type="radio" name="calc-type" value="cabin">
+                            <span class="option-card-content">
+                                <span class="option-icon">🪵</span>
+                                <span class="option-title">Бытовку или хозблок</span>
+                                <span class="option-desc">Небольшое строение за 1-2 дня</span>
+                            </span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Шаг 2: Выбор размеров -->
+                <div class="calc-step" data-step="2">
+                    <h3>Выберите габаритные размеры строения:</h3>
+                    
+                    <!-- Размеры для домов (показываются динамически) -->
+                    <div id="size-options-house" class="calc-options-grid">
+                        <label class="calc-option-card">
+                            <input type="radio" name="calc-size-house" value="6x6" checked>
+                            <span class="option-card-content">
+                                <span class="option-title">6 х 6 метров</span>
+                                <span class="option-desc">Площадь: 36 - 72 м²</span>
+                            </span>
+                        </label>
+                        <label class="calc-option-card">
+                            <input type="radio" name="calc-size-house" value="6x8">
+                            <span class="option-card-content">
+                                <span class="option-title">6 х 8 метров</span>
+                                <span class="option-desc">Площадь: 48 - 96 м²</span>
+                            </span>
+                        </label>
+                        <label class="calc-option-card">
+                            <input type="radio" name="calc-size-house" value="8x8">
+                            <span class="option-card-content">
+                                <span class="option-title">8 х 8 метров</span>
+                                <span class="option-desc">Площадь: 64 - 128 м²</span>
+                            </span>
+                        </label>
+                    </div>
+
+                    <!-- Размеры для бытовок (показываются динамически) -->
+                    <div id="size-options-cabin" class="calc-options-grid hidden">
+                        <label class="calc-option-card">
+                            <input type="radio" name="calc-size-cabin" value="2.3x3">
+                            <span class="option-card-content">
+                                <span class="option-title">2.3 х 3 метра</span>
+                                <span class="option-desc">Мини-формат для инвентаря</span>
+                            </span>
+                        </label>
+                        <label class="calc-option-card">
+                            <input type="radio" name="calc-size-cabin" value="2.3x4" checked>
+                            <span class="option-card-content">
+                                <span class="option-title">2.3 х 4 метра</span>
+                                <span class="option-desc">Удобный склад и раздевалка</span>
+                            </span>
+                        </label>
+                        <label class="calc-option-card">
+                            <input type="radio" name="calc-size-cabin" value="2.3x6">
+                            <span class="option-card-content">
+                                <span class="option-title">2.3 х 6 метров</span>
+                                <span class="option-desc">Максимальный жилой габарит</span>
+                            </span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Шаг 3: Фундамент и Утепление -->
+                <div class="calc-step" data-step="3">
+                    <h3>Параметры фундамента и теплоизоляции:</h3>
+                    
+                    <div class="calc-selects-container">
+                        <div class="select-group">
+                            <label for="calc-foundation">Фундамент:</label>
+                            <select id="calc-foundation" class="form-select">
+                                <option value="screws" selected>Свайно-винтовой фундамент (рекомендуем)</option>
+                                <option value="tape">Ленточный мелкозаглубленный фундамент</option>
+                                <option value="none">Без фундамента (установка на блоки)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="select-group">
+                            <label for="calc-insulation">Толщина утепления минеральной ватой:</label>
+                            <select id="calc-insulation" class="form-select">
+                                <option value="100">100 мм (Лето / Садовый вариант)</option>
+                                <option value="150" selected>150 мм (Весна-Осень / Теплая дача)</option>
+                                <option value="200">200 мм (Зима / Постоянное проживание)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Шаг 4: Дополнительные опции -->
+                <div class="calc-step" data-step="4">
+                    <h3>Выберите дополнительные опции:</h3>
+                    <div class="calc-checkbox-grid">
+                        <label class="calc-checkbox-card">
+                            <input type="checkbox" name="calc-opt" value="terrace">
+                            <span class="checkbox-card-content">
+                                <span class="checkbox-title">Терраса / Веранда</span>
+                                <span class="checkbox-desc">Пристроить уютную открытую зону</span>
+                            </span>
+                        </label>
+                        <label class="calc-checkbox-card">
+                            <input type="checkbox" name="calc-opt" value="electrics">
+                            <span class="checkbox-card-content">
+                                <span class="checkbox-title">Разводка электрики</span>
+                                <span class="checkbox-desc">Скрытая проводка, розетки, щит</span>
+                            </span>
+                        </label>
+                        <label class="calc-checkbox-card">
+                            <input type="checkbox" name="calc-opt" value="treatment">
+                            <span class="checkbox-card-content">
+                                <span class="checkbox-title">Огнебиозащита каркаса</span>
+                                <span class="checkbox-desc">Глубокая пропитка всей древесины</span>
+                            </span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Шаг 5: Лидформа и Подарок -->
+                <div class="calc-step" data-step="5">
+                    <div class="calc-final-screen">
+                        <div class="final-left">
+                            <h3>Расчет готов! Укажите контакты для сохранения сметы</h3>
+                            <p class="final-subtext">Мы зафиксируем за вашим номером расчетную цену, отправим детальную смету на WhatsApp и закрепим выбранный подарок.</p>
+                            
+                            <form id="calc-lead-form" class="calc-form">
+                                <!-- Скрытые поля для UTM и данных калькулятора -->
+                                <input type="hidden" name="utm_source" value="">
+                                <input type="hidden" name="utm_medium" value="">
+                                <input type="hidden" name="utm_campaign" value="">
+                                <input type="hidden" name="utm_content" value="">
+                                <input type="hidden" name="utm_term" value="">
+                                <input type="hidden" name="calc_calculated_price" id="calc-hidden-price" value="">
+                                <input type="hidden" name="calc_summary" id="calc-hidden-summary" value="">
+                                
+                                <div class="form-group">
+                                    <input type="text" name="name" class="form-input" placeholder="Ваше имя" required>
+                                </div>
+                                <div class="form-group">
+                                    <input type="tel" name="phone" class="form-input phone-mask" placeholder="+7 (___) ___-__-__" required>
+                                </div>
+                                <button type="submit" class="btn btn-gold btn-block btn-lg">
+                                    Получить смету + Подарок в WhatsApp
+                                </button>
+                                <div class="privacy-note">
+                                    Отправляя форму, вы соглашаетесь с политикой конфиденциальности.
+                                </div>
+                            </form>
+                        </div>
+                        
+                        <div class="final-right">
+                            <div class="calc-live-price">
+                                <span class="price-lbl">Ваш расчет:</span>
+                                <span class="price-val" id="calc-display-price">1 240 000 ₽</span>
+                            </div>
+                            
+                            <div class="gift-selection">
+                                <h4>Выберите ваш подарок к договору:</h4>
+                                <div class="gifts-grid">
+                                    <label class="gift-option">
+                                        <input type="radio" name="gift" value="steps" checked>
+                                        <span class="gift-content">
+                                            <span class="gift-img">🪜</span>
+                                            <span class="gift-name">Ступени к крыльцу</span>
+                                        </span>
+                                    </label>
+                                    <label class="gift-option">
+                                        <input type="radio" name="gift" value="protection">
+                                        <span class="gift-content">
+                                            <span class="gift-img">🛡️</span>
+                                            <span class="gift-name">Обработка защитой</span>
+                                        </span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Подвал калькулятора (Кнопки Назад/Вперед) -->
+                <div class="calc-footer" id="calc-footer-btns">
+                    <button class="btn btn-outline" id="calc-prev-btn" disabled>Назад</button>
+                    <button class="btn btn-gold" id="calc-next-btn">Далее →</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How we work Section (Схема работы) -->
+    <section class="workflow">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="section-badge">Схема сотрудничества</span>
+                <h2 class="section-title">Как мы строим ваш объект</h2>
+                <div class="section-divider"></div>
+            </div>
+
+            <div class="workflow-steps">
+                <div class="workflow-step">
+                    <div class="step-number">1</div>
+                    <h4>Оценка и смета</h4>
+                    <p>Согласовываем детали планировки и комплектацию, фиксируем итоговую смету.</p>
+                </div>
+                <div class="workflow-step">
+                    <div class="step-number">2</div>
+                    <h4>Подписание договора</h4>
+                    <p>Заключаем официальный договор с прописанными сроками, ценой и гарантией 5 лет.</p>
+                </div>
+                <div class="workflow-step">
+                    <div class="step-number">3</div>
+                    <h4>Фундамент и доставка</h4>
+                    <p>Монтируем фундамент на участке и доставляем качественный домокомплект с завода.</p>
+                </div>
+                <div class="workflow-step">
+                    <div class="step-number">4</div>
+                    <h4>Сборка и монтаж</h4>
+                    <p>Профессиональные плотники монтируют каркас, кровлю, утепление и отделку под ключ.</p>
+                </div>
+                <div class="workflow-step">
+                    <div class="step-number">5</div>
+                    <h4>Сдача объекта</h4>
+                    <p>Вы принимаете готовый объект, проверяем все тепловизором, подписываем акты и передаем ключи.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Estimate Section (Пример сметы) -->
+    <section class="estimate">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="section-badge">Прозрачное ценообразование</span>
+                <h2 class="section-title">Пример честной детальной сметы</h2>
+                <p class="section-subtitle">Мы ничего не скрываем: все расходы расписаны до последнего гвоздя</p>
+                <div class="section-divider"></div>
+            </div>
+
+            <div class="estimate-table-wrapper">
+                <table class="estimate-table">
+                    <thead>
+                        <tr>
+                            <th>Наименование работ и материалов</th>
+                            <th>Кол-во</th>
+                            <th>Ед. изм.</th>
+                            <th>Цена за ед.</th>
+                            <th>Итоговая сумма</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="table-group-header">
+                            <td colspan="5">Раздел 1: Разгрузка, доставка и фундамент</td>
+                        </tr>
+                        <tr>
+                            <td>Доставка домокомплекта (до 50 км от МКАД)</td>
+                            <td>1</td>
+                            <td>рейс</td>
+                            <td>25 000 ₽</td>
+                            <td>25 000 ₽</td>
+                        </tr>
+                        <tr>
+                            <td>Винтовые сваи (усиленные, ф108мм, длина 2.5м)</td>
+                            <td>16</td>
+                            <td>шт</td>
+                            <td>4 200 ₽</td>
+                            <td>67 200 ₽</td>
+                        </tr>
+                        <tr class="table-group-header">
+                            <td colspan="5">Раздел 2: Силовой каркас и стены</td>
+                        </tr>
+                        <tr>
+                            <td>Брус обвязочный (150х150мм, обработан антисептиком)</td>
+                            <td>1.2</td>
+                            <td>м³</td>
+                            <td>18 500 ₽</td>
+                            <td>22 200 ₽</td>
+                        </tr>
+                        <tr>
+                            <td>Комплект сухой строганной доски (каркас стен, перекрытия 50х150мм)</td>
+                            <td>8.5</td>
+                            <td>м³</td>
+                            <td>21 000 ₽</td>
+                            <td>178 500 ₽</td>
+                        </tr>
+                        <tr>
+                            <td>Ветрозащитная мембрана (диффузионная, гидроизоляция)</td>
+                            <td>3</td>
+                            <td>рул</td>
+                            <td>4 500 ₽</td>
+                            <td>13 500 ₽</td>
+                        </tr>
+                        <tr class="table-group-header">
+                            <td colspan="5">Раздел 3: Утепление и отделка</td>
+                        </tr>
+                        <tr>
+                            <td>Базальтовый утеплитель (Rockwool Каркас Баттс, толщина 150мм)</td>
+                            <td>28.4</td>
+                            <td>м³</td>
+                            <td>3 400 ₽</td>
+                            <td>96 560 ₽</td>
+                        </tr>
+                        <tr>
+                            <td>Внешняя облицовка (Имитация бруса сорт АВ, обрешетка)</td>
+                            <td>138</td>
+                            <td>м²</td>
+                            <td>850 ₽</td>
+                            <td>117 300 ₽</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="estimate-footer">
+                <div class="estimate-action">
+                    <button class="btn btn-gold btn-lg open-modal-btn" data-modal="estimate-modal">
+                        Скачать пример сметы в PDF (1.2 Мб)
+                    </button>
+                    <span class="estimate-note">*Пример расчета на каркасный дачный дом 6х6 метров в комплектации «Комфорт»</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section (Отзывы) -->
+    <section class="reviews">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="section-badge">Отзывы клиентов</span>
+                <h2 class="section-title">Что говорят о нас наши заказчики</h2>
+                <div class="section-divider"></div>
+            </div>
+
+            <!-- Слайдер отзывов -->
+            <div class="reviews-slider">
+                <div class="reviews-container" id="reviews-container">
+                    
+                    <div class="review-card active">
+                        <div class="review-header">
+                            <div class="review-author">
+                                <div class="author-avatar">СА</div>
+                                <div class="author-info">
+                                    <h4>Семья Антоновых</h4>
+                                    <span>Построили Сканди-72 (г. Раменское)</span>
+                                </div>
+                            </div>
+                            <div class="review-stars">★★★★★</div>
+                        </div>
+                        <p class="review-text">«Долго выбирали компанию для постройки дачного дома. В "СтройГаранте" сразу подкупила прозрачность: смету посчитали подробно, цена не выросла ни на рубль! Дом собрали очень быстро, ребята славяне, аккуратные. Зимой приезжали на выходные — в доме тепло, сквозняков нет. Будем советовать соседям!»</p>
+                    </div>
+
+                    <div class="review-card">
+                        <div class="review-header">
+                            <div class="review-author">
+                                <div class="author-avatar">ДН</div>
+                                <div class="author-info">
+                                    <h4>Дмитрий Н.</h4>
+                                    <span>Бытовка Комфорт-6 (г. Дмитров)</span>
+                                </div>
+                            </div>
+                            <div class="review-stars">★★★★★</div>
+                        </div>
+                        <p class="review-text">«Заказывал премиум-бытовку на участок под склад и летнее жилье на время стройки основного дома. Доставили манипулятором в готовом виде, установили за час на блоки. Сделано на совесть — вагонка ровная, электрика разведена аккуратно в кабель-каналах. Менеджеру отдельное спасибо за помощь с выбором фундамента.»</p>
+                    </div>
+
+                </div>
+
+                <div class="slider-controls">
+                    <button class="slider-btn prev" id="slider-prev">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                    </button>
+                    <button class="slider-btn next" id="slider-next">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Work Gallery Block (Галерея с фильтром) -->
+    <section class="gallery-section">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="section-badge">Наши работы</span>
+                <h2 class="section-title">Галерея построенных объектов</h2>
+                <div class="section-divider"></div>
+            </div>
+
+            <!-- Фильтры -->
+            <div class="gallery-filters">
+                <button class="gallery-filter-btn active" data-filter="all">Все объекты</button>
+                <button class="gallery-filter-btn" data-filter="house">Дома</button>
+                <button class="gallery-filter-btn" data-filter="cabin">Бытовки</button>
+            </div>
+
+            <!-- Сетка картинок -->
+            <div class="gallery-grid" id="gallery-grid">
+                
+                <div class="gallery-item" data-type="house" data-src="images/hero_house.png" data-desc="Каркасный дом премиум класса в скандинавском стиле. Московская область, пос. Лесной.">
+                    <img src="images/hero_house.png" alt="Построенный каркасный дом">
+                    <div class="gallery-hover-content">
+                        <span>Смотреть подробнее</span>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-type="house" data-src="images/house_scandi.png" data-desc="Каркасный дом Сканди-72 с уютной угловой террасой. г. Раменское.">
+                    <img src="images/house_scandi.png" alt="Каркасный дом Сканди-72">
+                    <div class="gallery-hover-content">
+                        <span>Смотреть подробнее</span>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-type="house" data-src="images/house_modern.png" data-desc="Каркасный дом Модерн-120 с плоской кровлей и панорамным остеклением. г. Солнечногорск.">
+                    <img src="images/house_modern.png" alt="Каркасный дом Модерн">
+                    <div class="gallery-hover-content">
+                        <span>Смотреть подробнее</span>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-type="cabin" data-src="images/cabin_premium.png" data-desc="Комфортабельная дачная бытовка 6х2.3м с панорамной дверью. г. Ногинск.">
+                    <img src="images/cabin_premium.png" alt="Бытовка Комфорт-6">
+                    <div class="gallery-hover-content">
+                        <span>Смотреть подробнее</span>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-type="cabin" data-src="images/cabin_standard.png" data-desc="Классическая хозпостройка 4х2.3м для хранения инвентаря на даче. г. Чехов.">
+                    <img src="images/cabin_standard.png" alt="Садовая бытовка">
+                    <div class="gallery-hover-content">
+                        <span>Смотреть подробнее</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacts with Map (Контакты с картой) -->
+    <section class="contacts">
+        <div class="container contacts-container">
+            <div class="contacts-info-box">
+                <span class="section-badge">Наши контакты</span>
+                <h2>Свяжитесь с нами сегодня</h2>
+                <p>Мы работаем без выходных. Ждем вас на нашем производстве для демонстрации выставочных образцов.</p>
+
+                <div class="contact-details">
+                    <div class="contact-detail-item">
+                        <div class="detail-icon">📍</div>
+                        <div class="detail-text">
+                            <strong>Адрес выставочной площадки:</strong>
+                            <span>г. Москва, Строительный проезд, д. 15, офис 204</span>
+                        </div>
+                    </div>
+                    <div class="contact-detail-item">
+                        <div class="detail-icon">📞</div>
+                        <div class="detail-text">
+                            <strong>Номер телефона:</strong>
+                            <a href="tel:+74951234567" class="text-gold">+7 (495) 123-45-67</a>
+                        </div>
+                    </div>
+                    <div class="contact-detail-item">
+                        <div class="detail-icon">✉️</div>
+                        <div class="detail-text">
+                            <strong>Электронная почта:</strong>
+                            <a href="mailto:info@stroygarant.ru">info@stroygarant.ru</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contacts-form-wrapper">
+                    <h4>Остались вопросы? Напишите нам!</h4>
+                    <form id="contact-form" class="inline-form">
+                        <input type="hidden" name="utm_source" value="">
+                        <input type="hidden" name="utm_medium" value="">
+                        <input type="hidden" name="utm_campaign" value="">
+                        <input type="hidden" name="utm_content" value="">
+                        <input type="hidden" name="utm_term" value="">
+                        <input type="hidden" name="form_type" value="Вопрос из контактов">
+                        
+                        <div class="form-row">
+                            <input type="text" name="name" class="form-input" placeholder="Имя" required>
+                            <input type="tel" name="phone" class="form-input phone-mask" placeholder="Телефон" required>
+                        </div>
+                        <button type="submit" class="btn btn-gold btn-block">Жду звонка инженера</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Карта -->
+            <div class="contacts-map" id="yandex-map-container">
+                <div class="map-placeholder">
+                    <div class="map-spinner"></div>
+                    <span>Загрузка интерактивной Яндекс.Карты...</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-left">
+                <span class="logo-title">СТРОЙ<span class="text-gold">ГАРАНТ</span></span>
+                <p>© 2020-2026 ООО «СтройГарант». Все права защищены.</p>
+            </div>
+            <div class="footer-center">
+                <a href="#" class="privacy-link open-modal-btn" data-modal="privacy-modal">Политика конфиденциальности</a>
+            </div>
+            <div class="footer-right">
+                <div class="footer-socials">
+                    <a href="#" title="WhatsApp" class="social-btn wa">WA</a>
+                    <a href="#" title="Telegram" class="social-btn tg">TG</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL WINDOWS -->
+
+    <!-- 1. Callback Modal (Обратный звонок) -->
+    <div class="modal-overlay" id="callback-modal">
+        <div class="modal-card">
+            <button class="modal-close-btn">&times;</button>
+            <div class="modal-header">
+                <h3>Заказать обратный звонок</h3>
+                <p>Оставьте свои контакты, мы свяжемся с вами в течение 10 минут</p>
+            </div>
+            <form id="modal-callback-form" class="modal-form">
+                <input type="hidden" name="utm_source" value="">
+                <input type="hidden" name="utm_medium" value="">
+                <input type="hidden" name="utm_campaign" value="">
+                <input type="hidden" name="utm_content" value="">
+                <input type="hidden" name="utm_term" value="">
+                <input type="hidden" name="form_type" value="Обратный звонок">
+                
+                <div class="form-group">
+                    <label for="cb-name">Ваше имя</label>
+                    <input type="text" id="cb-name" name="name" class="form-input" placeholder="Иван" required>
+                </div>
+                <div class="form-group">
+                    <label for="cb-phone">Номер телефона</label>
+                    <input type="tel" id="cb-phone" name="phone" class="form-input phone-mask" placeholder="+7 (___) ___-__-__" required>
+                </div>
+                <button type="submit" class="btn btn-gold btn-block btn-lg">Жду звонка</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 2. Consult Modal (Консультация) -->
+    <div class="modal-overlay" id="consult-modal">
+        <div class="modal-card">
+            <button class="modal-close-btn">&times;</button>
+            <div class="modal-header">
+                <h3>Получить консультацию инженера</h3>
+                <p>Задайте любые вопросы по проектированию, срокам и используемым материалам</p>
+            </div>
+            <form id="modal-consult-form" class="modal-form">
+                <input type="hidden" name="utm_source" value="">
+                <input type="hidden" name="utm_medium" value="">
+                <input type="hidden" name="utm_campaign" value="">
+                <input type="hidden" name="utm_content" value="">
+                <input type="hidden" name="utm_term" value="">
+                <input type="hidden" name="form_type" value="Консультация инженера">
+                
+                <div class="form-group">
+                    <label for="c-name">Ваше имя</label>
+                    <input type="text" id="c-name" name="name" class="form-input" placeholder="Александр" required>
+                </div>
+                <div class="form-group">
+                    <label for="c-phone">Номер телефона</label>
+                    <input type="tel" id="c-phone" name="phone" class="form-input phone-mask" placeholder="+7 (___) ___-__-__" required>
+                </div>
+                <button type="submit" class="btn btn-gold btn-block btn-lg">Заказать консультацию</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 3. Estimate Modal (Смета PDF) -->
+    <div class="modal-overlay" id="estimate-modal">
+        <div class="modal-card">
+            <button class="modal-close-btn">&times;</button>
+            <div class="modal-header">
+                <h3>Скачать образец сметы</h3>
+                <p>Мы отправим ссылку на скачивание полной сметы (Excel/PDF) на ваш телефон</p>
+            </div>
+            <form id="modal-estimate-form" class="modal-form">
+                <input type="hidden" name="utm_source" value="">
+                <input type="hidden" name="utm_medium" value="">
+                <input type="hidden" name="utm_campaign" value="">
+                <input type="hidden" name="utm_content" value="">
+                <input type="hidden" name="utm_term" value="">
+                <input type="hidden" name="form_type" value="Запрос полной сметы">
+                
+                <div class="form-group">
+                    <label for="est-name">Ваше имя</label>
+                    <input type="text" id="est-name" name="name" class="form-input" placeholder="Игорь" required>
+                </div>
+                <div class="form-group">
+                    <label for="est-phone">Номер телефона</label>
+                    <input type="tel" id="est-phone" name="phone" class="form-input phone-mask" placeholder="+7 (___) ___-__-__" required>
+                </div>
+                <button type="submit" class="btn btn-gold btn-block btn-lg">Получить смету в WhatsApp</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 4. Project Details Modal (Комплектация) -->
+    <div class="modal-overlay" id="project-modal">
+        <div class="modal-card modal-lg">
+            <button class="modal-close-btn">&times;</button>
+            <div class="project-details-grid">
+                <div class="proj-details-img">
+                    <img id="proj-modal-img" src="" alt="">
+                </div>
+                <div class="proj-details-info">
+                    <h3 id="proj-modal-title">Название проекта</h3>
+                    <div class="proj-modal-price text-gold" id="proj-modal-price">от 0 ₽</div>
+                    
+                    <div class="proj-specs-list">
+                        <h4>Базовая комплектация проекта:</h4>
+                        <ul id="proj-modal-specs">
+                            <!-- Заполняется динамически -->
+                        </ul>
+                    </div>
+
+                    <form id="modal-project-form" class="modal-form-inline">
+                        <input type="hidden" name="utm_source" value="">
+                        <input type="hidden" name="utm_medium" value="">
+                        <input type="hidden" name="utm_campaign" value="">
+                        <input type="hidden" name="utm_content" value="">
+                        <input type="hidden" name="utm_term" value="">
+                        <input type="hidden" name="form_type" id="proj-modal-form-type" value="Запрос проекта">
+                        
+                        <div class="form-group">
+                            <input type="text" name="name" class="form-input" placeholder="Имя" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" name="phone" class="form-input phone-mask" placeholder="Телефон" required>
+                        </div>
+                        <button type="submit" class="btn btn-gold">Узнать подробности</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. Lightbox Modal (Просмотр картинок галереи) -->
+    <div class="modal-overlay lightbox-overlay" id="lightbox-modal">
+        <div class="lightbox-card">
+            <button class="modal-close-btn">&times;</button>
+            <img id="lightbox-img" src="" alt="Детали объекта">
+            <p id="lightbox-desc">Описание объекта</p>
+        </div>
+    </div>
+
+    <!-- 6. Privacy Policy Modal -->
+    <div class="modal-overlay" id="privacy-modal">
+        <div class="modal-card">
+            <button class="modal-close-btn">&times;</button>
+            <h3>Политика конфиденциальности</h3>
+            <div class="privacy-text-content">
+                <p>Мы гарантируем полную конфиденциальность ваших персональных данных. Предоставленная вами информация используется исключительно для связи с вами, составления сметных расчетов и оказания строительных услуг.</p>
+                <p>Мы обязуемся не передавать ваши контактные данные третьим лицам без вашего прямого согласия.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 7. Success Message Modal -->
+    <div class="modal-overlay" id="success-modal">
+        <div class="modal-card text-center">
+            <button class="modal-close-btn">&times;</button>
+            <div class="success-icon">✓</div>
+            <h3>Заявка успешно отправлена!</h3>
+            <p>Спасибо за обращение. Наш инженер свяжется с вами в течение 10 минут для обсуждения деталей.</p>
+            <button class="btn btn-gold btn-outline close-success-btn">Отлично</button>
+        </div>
+    </div>
+
+    <!-- JS Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
